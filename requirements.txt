@@ -1,0 +1,4 @@
+ultralytics
+numpy
+cv2
+matplotlib

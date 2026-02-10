@@ -2,3 +2,6 @@ ultralytics
 numpy
 cv2
 matplotlib
+supabase
+dotenv
+shapely

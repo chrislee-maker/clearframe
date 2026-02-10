@@ -1,0 +1,49 @@
+# Tracker type - BoTSORT is better for retail (handles occlusions better)
+tracker_type: botsort
+
+# Detection confidence thresholds
+track_high_thresh: 0.6  # Higher = fewer false positives (people must be clearly visible)
+track_low_thresh: 0.3   # Lower second pass catches partially occluded people
+new_track_thresh: 0.65  # Slightly higher to avoid creating IDs for noise/reflections
+
+# Track persistence - CRITICAL for your use case
+track_buffer: 60  # Keep track alive for 60 frames (~60 seconds at 1fps)
+                  # This prevents new IDs when people temporarily leave frame
+                  # or are briefly occluded by displays/other customers
+
+# Matching thresholds
+match_thresh: 0.8  # Stricter matching = less ID switching
+                   # Important: people move slowly in stores, so prioritize ID consistency
+
+# ReID settings - ENABLE for your use case
+with_reid: true  # Uses appearance features to re-identify people
+                 # Essential when people exit/re-enter frame
+appearance_thresh: 0.75  # How similar appearance must be to match
+                         # Higher = more conservative (fewer wrong matches)
+proximity_thresh: 0.6    # Spatial proximity required before checking appearance
+                         # Balances position + appearance
+
+# Appearance model for ReID
+model: auto  # Will use YOLO's native features, or specify custom ReID model
+
+# Score fusion
+fuse_score: true  # Combines detection confidence with tracking confidence
+                  # Helps maintain tracks even when detection confidence drops
+
+# Global motion compensation
+gmc_method: sparseOptFlow  # Accounts for camera shake/movement
+                           # Use 'None' if camera is perfectly static
+                           # Use 'sparseOptFlow' for slight vibrations
+                           # Use 'ecc' for more significant camera movement
+
+# Additional settings (if your tracker supports them)
+# These may not be in the standard YOLO config but are useful
+min_box_area: 500  # Minimum bounding box area (pixels) to track
+                   # Filters out distant/small detections that aren't customers
+
+max_time_lost: 60  # Maximum frames a track can be lost before deletion
+                   # Should match or exceed track_buffer
+
+# Confidence thresholds for filtering
+conf_thresh: 0.5  # Minimum detection confidence to consider
+iou_thresh: 0.4   # IoU threshold for NMS (non-maximum suppression)
